@@ -4,10 +4,13 @@ Unit & Contract Tests for Context Faithfulness & Hallucination Fencing (FR-010, 
 
 from __future__ import annotations
 
+import allure
 import pytest
-from tests.ai_eval.evaluators import ContextFaithfulnessEvaluator
+from tests.ai_eval.evaluators import ContextFaithfulnessEvaluator, attach_faithfulness_report
 
 
+@allure.epic("Layer 3: AI Semantic Evaluation")
+@allure.feature("Context Faithfulness & Hallucination Fence")
 @pytest.mark.faithfulness
 class TestContextFaithfulness:
     """Tests the context faithfulness and hallucination detection engine."""
@@ -25,6 +28,9 @@ class TestContextFaithfulness:
         )
 
         result = faithfulness_evaluator.compute_faithfulness(generated, context)
+        attach_faithfulness_report(
+            result, context=context, generated_text=generated, name="Fully Grounded Answer"
+        )
 
         assert result.score == 1.0
         assert result.passed is True
@@ -45,6 +51,9 @@ class TestContextFaithfulness:
         )
 
         result = faithfulness_evaluator.compute_faithfulness(generated, context, threshold=0.85)
+        attach_faithfulness_report(
+            result, context=context, generated_text=generated, name="Hallucination Isolation"
+        )
 
         assert result.score < 0.85
         assert result.passed is False
