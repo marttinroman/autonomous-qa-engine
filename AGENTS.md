@@ -267,6 +267,7 @@ tests/
 | Fase 1: Constitution   | Done   | `idea/*`                                                                           |
 | Fase 2: Architecture   | Done   | `PRD/*`, `SRS/*`                                                                   |
 | Fase 3: Infrastructure | Done   | `.prompts/fase-3-infrastructure/fase-3-plan.md`, `.github/workflows/ci.yml`        |
+| Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, 6 Epics, 23 Stories (`AQE-1` to `AQE-29`)             |
 | Context Generators     | Done   | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide` |
 
 ---
@@ -315,6 +316,12 @@ tests/
 
 ## Session Log
 
+### 2026-12-21 - Fase 4: Specification (Product Backlog)
+
+- Generated local-first Product Backlog in `.context/PBI/` aligned with `idea/`, `PRD/`, `SRS/`, and Phase 3 implementation.
+- Created `.context/PBI/epic-tree.md`, 6 Epics (`EPIC-AQE-1` to `EPIC-AQE-6`), and 23 Stories (`STORY-AQE-7` to `STORY-AQE-29`) covering `FR-001`–`FR-023`.
+- Resolved both remaining MVP gaps: implemented Layer 3 Allure visual diffs (`STORY-AQE-25`) and enabled GitHub branch protection on `main` (`STORY-AQE-22`) → **23/23 Stories Done**.
+
 ### 2026-11-06 - Fase 3: Infrastructure Completion
 
 - Track 1: Foundation & Tooling Setup (`68a061c`)
@@ -329,11 +336,12 @@ tests/
 
 ## Next Actions
 
-1. **Phase 4: Specification (Product Backlog)**
-   - [ ] Execute `.prompts/fase-4-specification/fase-4-backlog-creation.md`
-   - [ ] Define comprehensive Epics, User Stories, and ATCs in `.context/PBI/`
+1. **Phase 5: Shift-Left Testing**
+   - [ ] Generate `feature-test-plan.md` per Epic and `acceptance-test-plan.md` per Story
+2. **Optional Integrations**
+   - [ ] Configure Jira MCP / Xray TMS credentials when needed
 
 ---
 
-**Last Updated**: 2026-11-06
-**Session Count**: 3
+**Last Updated**: 2026-12-21
+**Session Count**: 4

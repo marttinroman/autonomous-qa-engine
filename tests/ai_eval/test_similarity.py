@@ -4,10 +4,13 @@ Unit & Contract Tests for Cosine Similarity Evaluator (FR-009, NFR-PERF-006)
 
 from __future__ import annotations
 
+import allure
 import pytest
-from tests.ai_eval.evaluators import CosineSimilarityEvaluator
+from tests.ai_eval.evaluators import CosineSimilarityEvaluator, attach_similarity_report
 
 
+@allure.epic("Layer 3: AI Semantic Evaluation")
+@allure.feature("Cosine Similarity Engine")
 @pytest.mark.similarity
 class TestCosineSimilarity:
     """Tests the vector cosine similarity engine."""
@@ -17,6 +20,7 @@ class TestCosineSimilarity:
     ) -> None:
         text = "Autonomous QA Engine continuously validates web interfaces and REST APIs."
         result = similarity_evaluator.compute_similarity(text, text)
+        attach_similarity_report(result, name="Identical Texts")
 
         assert result.score == 1.0
         assert result.passed is True
@@ -29,6 +33,7 @@ class TestCosineSimilarity:
         ref = "The system runs automated E2E tests across web browsers utilizing the Playwright automation framework."
 
         result = similarity_evaluator.compute_similarity(gen, ref, threshold=0.60)
+        attach_similarity_report(result, name="Paraphrased Texts")
 
         assert result.score >= 0.60
         assert result.passed is True
