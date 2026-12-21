@@ -1,0 +1,13 @@
+{
+  "case_id": "BENCH-002",
+  "score": 1.0,
+  "threshold": 0.95,
+  "passed": true,
+  "hallucination_detected": false,
+  "total_claims": 1,
+  "supported_claims": [
+    "Layer 2 API endpoints require a p95 latency under 500ms and a p99 latency under 1000ms to pass the quality gate."
+  ],
+  "hallucinated_claims": [],
+  "duration_ms": 1.03
+}
