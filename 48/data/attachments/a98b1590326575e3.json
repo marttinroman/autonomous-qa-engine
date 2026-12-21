@@ -1,0 +1,10 @@
+[
+  {
+    "id": "BENCH-006",
+    "category": "boundary_case",
+    "similarity": 0.8061,
+    "faithfulness": 1.0,
+    "expected_outcome": "PASS",
+    "as_expected": true
+  }
+]

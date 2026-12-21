@@ -1,0 +1,13 @@
+{
+  "case_id": "BENCH-006",
+  "score": 1.0,
+  "threshold": 0.9,
+  "passed": true,
+  "hallucination_detected": false,
+  "total_claims": 1,
+  "supported_claims": [
+    "The engine supports mobile web testing through Playwright device emulation, while native iOS and Android application automation is currently out of scope."
+  ],
+  "hallucinated_claims": [],
+  "duration_ms": 2.15
+}

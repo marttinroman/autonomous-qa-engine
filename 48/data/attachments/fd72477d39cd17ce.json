@@ -1,0 +1,13 @@
+{
+  "case_id": "BENCH-004",
+  "score": 0.0,
+  "threshold": 0.85,
+  "passed": false,
+  "hallucination_detected": true,
+  "total_claims": 1,
+  "supported_claims": [],
+  "hallucinated_claims": [
+    "The system connects to an AWS RDS PostgreSQL instance in eu-central-1 and provisions a Redis cache cluster with 16 nodes for test caching."
+  ],
+  "duration_ms": 2.19
+}

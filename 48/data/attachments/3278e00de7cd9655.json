@@ -1,0 +1,26 @@
+[
+  {
+    "id": "BENCH-001",
+    "category": "positive_grounded",
+    "similarity": 0.8828,
+    "faithfulness": 1.0,
+    "expected_outcome": "PASS",
+    "as_expected": true
+  },
+  {
+    "id": "BENCH-002",
+    "category": "positive_grounded",
+    "similarity": 0.834,
+    "faithfulness": 1.0,
+    "expected_outcome": "PASS",
+    "as_expected": true
+  },
+  {
+    "id": "BENCH-003",
+    "category": "positive_grounded",
+    "similarity": 0.8296,
+    "faithfulness": 1.0,
+    "expected_outcome": "PASS",
+    "as_expected": true
+  }
+]
