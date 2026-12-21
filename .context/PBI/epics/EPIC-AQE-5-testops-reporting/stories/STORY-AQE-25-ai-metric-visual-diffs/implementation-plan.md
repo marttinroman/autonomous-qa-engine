@@ -62,7 +62,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Implementar `tests/ai_eval/evaluators/reporting.py` e integrarlo en las 3 suites Pytest (`ATP-25-01`, `ATP-25-02`).
-- [ ] Hardening Fase 7: Añadir test unitario explícito con payload `<script>alert(1)</script>` verificando escape seguro (`ATP-25-03`).
+- [x] Hardening Fase 7: Añadir test unitario explícito con payload `<script>alert(1)</script>` verificando escape seguro (`ATP-25-03`).
 
 ## Files Created/Modified
 - `tests/ai_eval/evaluators/reporting.py`

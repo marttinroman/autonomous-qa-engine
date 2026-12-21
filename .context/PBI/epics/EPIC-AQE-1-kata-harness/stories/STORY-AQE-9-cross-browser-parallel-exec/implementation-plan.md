@@ -68,7 +68,7 @@ flowchart TD
 ## Implementation Checklist
 - [x] Configurar proyectos `chromium`, `firefox`, `webkit` y `webServer` en `playwright.config.ts` (`ATP-9-01`, `ATP-9-02`).
 - [x] Configurar matriz con `fail-fast: false` en `.github/workflows/ci.yml` (`ATP-9-03`).
-- [ ] Hardening Fase 7: Añadir proyectos mobile opt-in (`NFR-PORT-002`) sin penalizar el tiempo base de CI.
+- [x] Hardening Fase 7: Añadir proyectos mobile opt-in (`NFR-PORT-002`) sin penalizar el tiempo base de CI.
 
 ## Files Created/Modified
 - `playwright.config.ts`

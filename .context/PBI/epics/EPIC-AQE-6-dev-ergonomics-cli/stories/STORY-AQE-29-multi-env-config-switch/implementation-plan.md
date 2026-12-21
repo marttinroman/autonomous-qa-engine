@@ -67,7 +67,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Implementar `config/variables.ts` y `.env.example` (`ATP-29-01`, `ATP-29-02`).
-- [ ] Hardening Fase 7: Extraer `resolveEnvironmentConfig` con validación *fail-fast* y cubrir `ATP-29-01`..`03` en `tests/utils/config.test.ts`.
+- [x] Hardening Fase 7: Extraer `resolveEnvironmentConfig` con validación *fail-fast* y cubrir `ATP-29-01`..`03` en `tests/utils/config.test.ts`.
 
 ## Files Created/Modified
 - `config/variables.ts`

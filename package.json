@@ -17,9 +17,11 @@
   "main": "index.js",
   "scripts": {
     "test:e2e": "playwright test tests/e2e",
+    "test:mobile": "ENABLE_MOBILE_PROJECTS=true playwright test tests/e2e --project=mobile-chrome --project=mobile-safari",
     "test:api": "playwright test tests/integration",
     "test:ai": ".venv/bin/pytest tests/ai_eval -v",
-    "test:all": "playwright test && .venv/bin/pytest tests/ai_eval -v",
+    "test:unit": "bun test tests/utils/",
+    "test:all": "bun scripts/run-all-tests.ts",
     "test:ui": "playwright test --ui",
     "report:allure": "allure generate allure-results --clean -o allure-report && allure open allure-report",
     "api:sync": "bun cli/sync-openapi.ts",

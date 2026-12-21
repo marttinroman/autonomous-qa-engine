@@ -127,3 +127,51 @@ export function validateSchema(
 export function assertSchema(data: unknown, schemaOrComponentName: object | string): void {
   validateSchema(data, schemaOrComponentName, { throwOnError: true });
 }
+
+export interface OpenApiContentValidation {
+  valid: boolean
+  endpointCount: number
+  reason?: string
+}
+
+/**
+ * Validates raw YAML or JSON text to confirm it is a well-formed OpenAPI/Swagger specification.
+ */
+export function validateOpenApiContent(content: string): OpenApiContentValidation {
+  if (!content || !content.trim()) {
+    return { valid: false, endpointCount: 0, reason: 'OpenAPI specification content is empty.' };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = parseYaml(content);
+  }
+  catch (err) {
+    return {
+      valid: false,
+      endpointCount: 0,
+      reason: `Malformed YAML/JSON syntax: ${err instanceof Error ? err.message : String(err)}`,
+    };
+  }
+
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { valid: false, endpointCount: 0, reason: 'OpenAPI root must be an object.' };
+  }
+
+  const spec = parsed as { openapi?: unknown, swagger?: unknown, paths?: unknown };
+  const hasVersion = typeof spec.openapi === 'string' || typeof spec.swagger === 'string';
+  const hasPaths = Boolean(spec.paths && typeof spec.paths === 'object' && !Array.isArray(spec.paths));
+
+  if (!hasVersion || !hasPaths) {
+    return {
+      valid: false,
+      endpointCount: 0,
+      reason: 'Missing required OpenAPI fields ("openapi"/"swagger" version and "paths" map).',
+    };
+  }
+
+  return {
+    valid: true,
+    endpointCount: Object.keys(spec.paths as Record<string, unknown>).length,
+  };
+}

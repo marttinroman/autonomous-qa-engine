@@ -1,6 +1,27 @@
 import { defineConfig, devices } from '@playwright/test';
 import { config } from './config/variables';
 
+const mobileProjects = process.env.ENABLE_MOBILE_PROJECTS === 'true'
+  ? [
+      {
+        name: 'mobile-chrome',
+        testDir: './tests/e2e',
+        use: {
+          ...devices['Pixel 7'],
+          baseURL: config.webUrl,
+        },
+      },
+      {
+        name: 'mobile-safari',
+        testDir: './tests/e2e',
+        use: {
+          ...devices['iPhone 14'],
+          baseURL: config.webUrl,
+        },
+      },
+    ]
+  : [];
+
 export default defineConfig({
   testDir: './tests',
   testMatch: ['**/*.test.ts'],
@@ -52,6 +73,7 @@ export default defineConfig({
         baseURL: config.webUrl,
       },
     },
+    ...mobileProjects,
   ],
   webServer:
     config.envName === 'local'

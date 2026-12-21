@@ -69,7 +69,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Configurar scripts `test:e2e`, `test:api`, `test:ai` y `test:all` en `package.json` (`ATP-27-01`, `ATP-27-02`).
-- [ ] Hardening Fase 7: Crear `scripts/run-all-tests.ts` con validación diagnóstica de prerrequisitos (`FR-021`).
+- [x] Hardening Fase 7: Crear `scripts/run-all-tests.ts` con validación diagnóstica de prerrequisitos (`FR-021`).
 
 ## Files Created/Modified
 - `package.json`

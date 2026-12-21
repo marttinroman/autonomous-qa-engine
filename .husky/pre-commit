@@ -1,2 +1,8 @@
 export PATH="$HOME/.bun/bin:$PATH"
-bunx lint-staged || npx lint-staged
+if command -v bunx >/dev/null 2>&1; then
+  bunx lint-staged
+elif command -v bun >/dev/null 2>&1; then
+  bun x lint-staged
+else
+  npx lint-staged
+fi

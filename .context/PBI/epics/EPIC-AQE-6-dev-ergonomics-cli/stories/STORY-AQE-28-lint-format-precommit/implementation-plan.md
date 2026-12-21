@@ -66,7 +66,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Configurar ESLint 9, Prettier, Husky y `lint-staged`.
-- [ ] Hardening Fase 7: Corregir resolución de `bunx` en `.husky/pre-commit` para eliminar el warning `bunx: command not found`.
+- [x] Hardening Fase 7: Corregir resolución de `bunx` en `.husky/pre-commit` para eliminar el warning `bunx: command not found`.
 
 ## Files Created/Modified
 - `.husky/pre-commit`
