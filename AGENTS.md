@@ -262,14 +262,15 @@ tests/
 
 ## Discovery Progress
 
-| Phase                  | Status | Output Files                                                                       |
-| ---------------------- | ------ | ---------------------------------------------------------------------------------- |
-| Fase 1: Constitution   | Done   | `idea/*`                                                                           |
-| Fase 2: Architecture   | Done   | `PRD/*`, `SRS/*`                                                                   |
-| Fase 3: Infrastructure | Done   | `.prompts/fase-3-infrastructure/fase-3-plan.md`, `.github/workflows/ci.yml`        |
-| Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, 6 Epics, 23 Stories (`AQE-1` to `AQE-29`)             |
-| Fase 5: Shift-Left QA  | Done   | 6 `feature-test-plan.md` + 23 `acceptance-test-plan.md` in `.context/PBI/epics/`   |
-| Context Generators     | Done   | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide` |
+| Phase                  | Status | Output Files                                                                        |
+| ---------------------- | ------ | ----------------------------------------------------------------------------------- |
+| Fase 1: Constitution   | Done   | `idea/*`                                                                            |
+| Fase 2: Architecture   | Done   | `PRD/*`, `SRS/*`                                                                    |
+| Fase 3: Infrastructure | Done   | `.prompts/fase-3-infrastructure/fase-3-plan.md`, `.github/workflows/ci.yml`         |
+| Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, 6 Epics, 23 Stories (`AQE-1` to `AQE-29`)              |
+| Fase 5: Shift-Left QA  | Done   | 6 `feature-test-plan.md` + 23 `acceptance-test-plan.md` in `.context/PBI/epics/`    |
+| Fase 6: Planning       | Done   | 6 `feature-implementation-plan.md` + 23 `implementation-plan.md` in `.context/PBI/` |
+| Context Generators     | Done   | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide`  |
 
 ---
 
@@ -317,6 +318,10 @@ tests/
 
 ## Session Log
 
+### 2026-12-21 - Fase 6: Planning (Implementation Plans)
+
+- Generated 6 Epic-level `feature-implementation-plan.md` files and 23 Story-level `implementation-plan.md` files under `.context/PBI/epics/`, each including 4 universal Mermaid + ASCII architecture diagrams (Current, Changes, Resultant, Step-by-Step Flow) and concrete Phase 7 hardening checklists derived from Phase 5 Shift-Left QA findings.
+
 ### 2026-12-21 - Fase 5: Shift-Left Testing
 
 - Generated 6 Epic-level `feature-test-plan.md` files and 23 Story-level `acceptance-test-plan.md` files under `.context/PBI/epics/` with Phase 0 triage decisions (REQUIRE veto / Full Testing / Code Review / SKIP veto), refined ACs, and QA feedback notes.
@@ -341,13 +346,15 @@ tests/
 
 ## Next Actions
 
-1. **Merge PR #1** (`feat/phase-4-backlog-and-ai-allure` → `main`) once all 6 required CI checks turn green
-2. **Optional Expansions**
-   - [ ] Configure remote staging URLs and secrets in `.env` / GitHub Secrets
-   - [ ] Configure Jira MCP / Xray TMS credentials when needed
-   - [ ] Add ESLint rule blocking `waitForTimeout` and mobile viewport projects (Pixel 7 / iPhone 14)
+1. **Fase 7: Implementation & Unit Testing (Hardening Backlog)**
+   - [ ] Enforce ESLint rule blocking `waitForTimeout` & relative parent imports in `tests/` (`AQE-7`, `AQE-8`)
+   - [ ] Add opt-in mobile viewport emulation projects (`Pixel 7`, `iPhone 14`) in `playwright.config.ts` (`AQE-9`)
+   - [ ] Harden atomic `.tmp` output in `cli/sync-openapi.ts` (`AQE-13`)
+   - [ ] Add Layer 3 unit tests for threshold range `ValueError` and `reporting.py` XSS escaping (`AQE-18`, `AQE-25`)
+   - [ ] Add explicit `timeout-minutes: 10` and `SCHEDULE_TEST_ENV` support in `.github/workflows/ci.yml` (`AQE-19`, `AQE-21`)
+   - [ ] Fix `.husky/pre-commit` Bun `PATH` resolution, add `scripts/run-all-tests.ts`, and add `resolveEnvironmentConfig` fail-fast unit tests (`AQE-27`, `AQE-28`, `AQE-29`)
 
 ---
 
 **Last Updated**: 2026-12-21
-**Session Count**: 5
+**Session Count**: 6
