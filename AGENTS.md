@@ -268,6 +268,7 @@ tests/
 | Fase 2: Architecture   | Done   | `PRD/*`, `SRS/*`                                                                   |
 | Fase 3: Infrastructure | Done   | `.prompts/fase-3-infrastructure/fase-3-plan.md`, `.github/workflows/ci.yml`        |
 | Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, 6 Epics, 23 Stories (`AQE-1` to `AQE-29`)             |
+| Fase 5: Shift-Left QA  | Done   | 6 `feature-test-plan.md` + 23 `acceptance-test-plan.md` in `.context/PBI/epics/`   |
 | Context Generators     | Done   | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide` |
 
 ---
@@ -316,6 +317,10 @@ tests/
 
 ## Session Log
 
+### 2026-12-21 - Fase 5: Shift-Left Testing
+
+- Generated 6 Epic-level `feature-test-plan.md` files and 23 Story-level `acceptance-test-plan.md` files under `.context/PBI/epics/` with Phase 0 triage decisions (REQUIRE veto / Full Testing / Code Review / SKIP veto), refined ACs, and QA feedback notes.
+
 ### 2026-12-21 - Fase 4: Specification (Product Backlog)
 
 - Generated local-first Product Backlog in `.context/PBI/` aligned with `idea/`, `PRD/`, `SRS/`, and Phase 3 implementation.
@@ -336,12 +341,13 @@ tests/
 
 ## Next Actions
 
-1. **Phase 5: Shift-Left Testing**
-   - [ ] Generate `feature-test-plan.md` per Epic and `acceptance-test-plan.md` per Story
-2. **Optional Integrations**
+1. **Merge PR #1** (`feat/phase-4-backlog-and-ai-allure` → `main`) once all 6 required CI checks turn green
+2. **Optional Expansions**
+   - [ ] Configure remote staging URLs and secrets in `.env` / GitHub Secrets
    - [ ] Configure Jira MCP / Xray TMS credentials when needed
+   - [ ] Add ESLint rule blocking `waitForTimeout` and mobile viewport projects (Pixel 7 / iPhone 14)
 
 ---
 
 **Last Updated**: 2026-12-21
-**Session Count**: 4
+**Session Count**: 5
