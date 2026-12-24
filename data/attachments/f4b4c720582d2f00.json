@@ -1,7 +1,0 @@
-{
-  "case_id": "BENCH-003",
-  "score": 0.8296,
-  "threshold": 0.8,
-  "passed": true,
-  "duration_ms": 4.81
-}
