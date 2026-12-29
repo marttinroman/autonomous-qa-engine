@@ -66,7 +66,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Configurar `schedule` (`0 2 * * *`) y `concurrency` en `.github/workflows/ci.yml`.
-- [ ] Hardening Fase 7: Permitir `vars.SCHEDULE_TEST_ENV || 'local'` para futura conexión directa a staging.
+- [x] Hardening Fase 7: Permitir `vars.SCHEDULE_TEST_ENV || 'local'` para futura conexión directa a staging.
 
 ## Files Created/Modified
 - `.github/workflows/ci.yml`

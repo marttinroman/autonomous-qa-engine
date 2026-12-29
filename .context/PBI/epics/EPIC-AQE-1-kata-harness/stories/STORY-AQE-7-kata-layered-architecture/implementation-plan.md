@@ -70,7 +70,7 @@ flowchart TD
 - [x] Implementar `TestContext` con `@variables` y `@faker-js/faker` (`ATP-7-02`).
 - [x] Implementar `ApiFixture` lazy sin dependencia de `page` (`ATP-7-01`).
 - [x] Implementar `UiFixture` y `TestFixture` unificado (`ATP-7-02`).
-- [ ] Hardening Fase 7: Añadir test/regla que valide cero imports relativos `../..` en `tests/` (`ATP-7-03`).
+- [x] Hardening Fase 7: Añadir test/regla que valide cero imports relativos `../..` en `tests/` (`ATP-7-03`).
 
 ## Files Created/Modified
 - `tests/components/TestContext.ts`

@@ -67,4 +67,27 @@ export default antfu({
       },
     ],
   },
+}, {
+  // Enforce KATA architecture & zero-flakiness rules in tests/
+  files: ['tests/**/*.ts'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          {
+            group: ['../*'],
+            message: 'Use KATA path aliases (@ui/*, @api/*, @fixtures/*, @schemas/*, @utils/*, @variables) instead of relative parent imports.',
+          },
+        ],
+      },
+    ],
+    'no-restricted-syntax': [
+      'error',
+      {
+        selector: 'CallExpression[callee.property.name=\'waitForTimeout\']',
+        message: 'Static sleeps (waitForTimeout) are prohibited (NFR-REL-002). Use Playwright auto-waiting locators or web-first assertions.',
+      },
+    ],
+  },
 });

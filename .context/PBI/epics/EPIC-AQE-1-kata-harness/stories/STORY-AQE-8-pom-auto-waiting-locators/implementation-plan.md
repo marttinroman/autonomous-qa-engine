@@ -66,7 +66,7 @@ flowchart TD
 ## Implementation Checklist
 - [x] Implementar helpers `getByRole`, `getByTestId`, `getByText`, `goto` en `UiBase` (`ATP-8-02`).
 - [x] Construir `LoginPage`, `DashboardPage` y `AIChatPage` sin sleeps estáticos (`ATP-8-01`).
-- [ ] Hardening Fase 7: Agregar regla ESLint que prohíba `waitForTimeout` (`ATP-8-01`, `ATP-8-03`).
+- [x] Hardening Fase 7: Agregar regla ESLint que prohíba `waitForTimeout` (`ATP-8-01`, `ATP-8-03`).
 
 ## Files Created/Modified
 - `tests/components/ui/UiBase.ts`

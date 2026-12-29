@@ -262,15 +262,16 @@ tests/
 
 ## Discovery Progress
 
-| Phase                  | Status | Output Files                                                                        |
-| ---------------------- | ------ | ----------------------------------------------------------------------------------- |
-| Fase 1: Constitution   | Done   | `idea/*`                                                                            |
-| Fase 2: Architecture   | Done   | `PRD/*`, `SRS/*`                                                                    |
-| Fase 3: Infrastructure | Done   | `.prompts/fase-3-infrastructure/fase-3-plan.md`, `.github/workflows/ci.yml`         |
-| Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, 6 Epics, 23 Stories (`AQE-1` to `AQE-29`)              |
-| Fase 5: Shift-Left QA  | Done   | 6 `feature-test-plan.md` + 23 `acceptance-test-plan.md` in `.context/PBI/epics/`    |
-| Fase 6: Planning       | Done   | 6 `feature-implementation-plan.md` + 23 `implementation-plan.md` in `.context/PBI/` |
-| Context Generators     | Done   | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide`  |
+| Phase                  | Status | Output Files                                                                                 |
+| ---------------------- | ------ | -------------------------------------------------------------------------------------------- |
+| Fase 1: Constitution   | Done   | `idea/*`                                                                                     |
+| Fase 2: Architecture   | Done   | `PRD/*`, `SRS/*`                                                                             |
+| Fase 3: Infrastructure | Done   | `.prompts/fase-3-infrastructure/fase-3-plan.md`, `.github/workflows/ci.yml`                  |
+| Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, 6 Epics, 23 Stories (`AQE-1` to `AQE-29`)                       |
+| Fase 5: Shift-Left QA  | Done   | 6 `feature-test-plan.md` + 23 `acceptance-test-plan.md` in `.context/PBI/epics/`             |
+| Fase 6: Planning       | Done   | 6 `feature-implementation-plan.md` + 23 `implementation-plan.md` in `.context/PBI/`          |
+| Fase 7: Implementation | Done   | KATA ESLint AST guards, mobile viewports, atomic OpenAPI sync, fail-fast config & unit tests |
+| Context Generators     | Done   | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide`           |
 
 ---
 
@@ -318,6 +319,15 @@ tests/
 
 ## Session Log
 
+### 2026-12-21 - Fase 7: Implementation & Unit Testing (Hardening)
+
+- Enforced KATA ESLint rules in `eslint.config.js` blocking `waitForTimeout` and relative parent imports (`../*`) inside `tests/`.
+- Added opt-in mobile viewport emulation projects (`mobile-chrome` Pixel 7, `mobile-safari` iPhone 14) in `playwright.config.ts` (`bun run test:mobile`).
+- Hardened `cli/sync-openapi.ts` with `validateOpenApiContent` and atomic `.tmp` writes/renames preserving `api.types.ts` on failure.
+- Extracted `resolveEnvironmentConfig` in `config/variables.ts` with fail-fast validation and added unit tests in `tests/utils/config.test.ts`.
+- Added Layer 3 Python unit tests in `tests/ai_eval/test_thresholds_and_reporting.py` covering threshold `ValueError` bounds and Allure HTML XSS escaping.
+- Fixed `.husky/pre-commit` Bun `PATH` resolution (`bun x`), created cross-platform `scripts/run-all-tests.ts`, and added `timeout-minutes: 10` + `SCHEDULE_TEST_ENV` in `.github/workflows/ci.yml`.
+
 ### 2026-12-21 - Fase 6: Planning (Implementation Plans)
 
 - Generated 6 Epic-level `feature-implementation-plan.md` files and 23 Story-level `implementation-plan.md` files under `.context/PBI/epics/`, each including 4 universal Mermaid + ASCII architecture diagrams (Current, Changes, Resultant, Step-by-Step Flow) and concrete Phase 7 hardening checklists derived from Phase 5 Shift-Left QA findings.
@@ -346,15 +356,12 @@ tests/
 
 ## Next Actions
 
-1. **Fase 7: Implementation & Unit Testing (Hardening Backlog)**
-   - [ ] Enforce ESLint rule blocking `waitForTimeout` & relative parent imports in `tests/` (`AQE-7`, `AQE-8`)
-   - [ ] Add opt-in mobile viewport emulation projects (`Pixel 7`, `iPhone 14`) in `playwright.config.ts` (`AQE-9`)
-   - [ ] Harden atomic `.tmp` output in `cli/sync-openapi.ts` (`AQE-13`)
-   - [ ] Add Layer 3 unit tests for threshold range `ValueError` and `reporting.py` XSS escaping (`AQE-18`, `AQE-25`)
-   - [ ] Add explicit `timeout-minutes: 10` and `SCHEDULE_TEST_ENV` support in `.github/workflows/ci.yml` (`AQE-19`, `AQE-21`)
-   - [ ] Fix `.husky/pre-commit` Bun `PATH` resolution, add `scripts/run-all-tests.ts`, and add `resolveEnvironmentConfig` fail-fast unit tests (`AQE-27`, `AQE-28`, `AQE-29`)
+1. **Fase 8: Code Review**
+   - [ ] Execute formal Code Review against Phase 6 implementation plans (`.prompts/fase-8-code-review/review-pr.md`) and open PR to `main`
+2. **Fase 9+: Staging Deployment & Exploratory / Regression Validation**
+   - [ ] Configure live staging URLs when remote target is available
 
 ---
 
 **Last Updated**: 2026-12-21
-**Session Count**: 6
+**Session Count**: 7

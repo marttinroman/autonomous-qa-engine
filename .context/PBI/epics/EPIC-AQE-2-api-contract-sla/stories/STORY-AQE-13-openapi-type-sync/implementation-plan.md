@@ -67,7 +67,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Implementar `cli/sync-openapi.ts` y comando `api:sync` en `package.json` (`ATP-13-01`).
-- [ ] Hardening Fase 7: Asegurar generación atómica vía archivo `.tmp` para blindar `ATP-13-02`.
+- [x] Hardening Fase 7: Asegurar generación atómica vía archivo `.tmp` para blindar `ATP-13-02`.
 
 ## Files Created/Modified
 - `cli/sync-openapi.ts`

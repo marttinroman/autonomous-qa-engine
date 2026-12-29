@@ -18,7 +18,9 @@
  *   bun run api:sync --config                     # Use saved config
  */
 
+import { rename, unlink } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
+import { validateOpenApiContent } from '@utils/schemaValidator';
 import { $ } from 'bun';
 
 // ============================================
@@ -88,6 +90,20 @@ async function loadConfig(): Promise<OpenAPIConfig | null> {
   return null;
 }
 
+export { validateOpenApiContent };
+
+async function writeAtomic(targetPath: string, content: string): Promise<void> {
+  const tmpPath = `${targetPath}.tmp`;
+  try {
+    await Bun.write(tmpPath, content);
+    await rename(tmpPath, targetPath);
+  }
+  catch (err) {
+    await unlink(tmpPath).catch(() => undefined);
+    throw err;
+  }
+}
+
 async function saveConfig(config: OpenAPIConfig): Promise<void> {
   await $`mkdir -p ${API_DIR}`.quiet();
   await Bun.write(CONFIG_FILE, JSON.stringify(config, null, 2));
@@ -121,12 +137,14 @@ async function downloadFromUrl(url: string, outputPath: string): Promise<{ succe
       content = await response.text();
     }
 
-    if (!content.includes('openapi') && !content.includes('swagger') && !content.includes('paths')) {
-      log('Downloaded content does not appear to be a valid OpenAPI specification', 'error');
+    const validation = validateOpenApiContent(content);
+    if (!validation.valid) {
+      log(`Downloaded content is not a valid OpenAPI specification: ${validation.reason}`, 'error');
       return { success: false, endpointCount: 0 };
     }
+    endpointCount = validation.endpointCount;
 
-    await Bun.write(outputPath, content);
+    await writeAtomic(outputPath, content);
     log(`OpenAPI saved (${endpointCount} endpoints)`, 'success');
     return { success: true, endpointCount };
   }
@@ -150,9 +168,14 @@ async function downloadFromGitHub(repo: string, branch: string, filePath: string
 
     if (result.exitCode === 0 && result.stdout.toString().trim()) {
       const content = result.stdout.toString();
-      await Bun.write(outputPath, content);
+      const validation = validateOpenApiContent(content);
+      if (!validation.valid) {
+        log(`Invalid OpenAPI spec from GitHub: ${validation.reason}`, 'error');
+        return { success: false, endpointCount: 0 };
+      }
+      await writeAtomic(outputPath, content);
       log(`OpenAPI saved to ${outputPath}`, 'success');
-      return { success: true, endpointCount: 0 };
+      return { success: true, endpointCount: validation.endpointCount };
     }
 
     // Method 2: raw URL fallback (public repos only)
@@ -181,9 +204,16 @@ async function copyFromLocal(localPath: string, outputPath: string): Promise<{ s
 
   try {
     const content = await file.text();
-    await Bun.write(outputPath, content);
-    log(`OpenAPI copied to ${outputPath}`, 'success');
-    return { success: true, endpointCount: 0 };
+    const validation = validateOpenApiContent(content);
+    if (!validation.valid) {
+      log(`Invalid OpenAPI file (${localPath}): ${validation.reason}`, 'error');
+      return { success: false, endpointCount: 0 };
+    }
+    if (localPath !== outputPath) {
+      await writeAtomic(outputPath, content);
+    }
+    log(`OpenAPI copied to ${outputPath} (${validation.endpointCount} endpoints)`, 'success');
+    return { success: true, endpointCount: validation.endpointCount };
   }
   catch (error) {
     log(`Copy failed: ${String(error)}`, 'error');
@@ -256,14 +286,17 @@ async function generateTypes(specFilePath: string): Promise<boolean> {
   log('Generating TypeScript types...');
 
   const binPath = `${import.meta.dir}/../node_modules/.bin/openapi-typescript`;
-  const result = await $`bun ${binPath} ${specFilePath} -o ${TYPES_FILE}`.nothrow();
+  const tmpTypesFile = `${TYPES_FILE}.tmp`;
+  const result = await $`bun ${binPath} ${specFilePath} -o ${tmpTypesFile}`.nothrow();
 
   if (result.exitCode === 0) {
+    await rename(tmpTypesFile, TYPES_FILE);
     log('Types generated at tests/schemas/api.types.ts', 'success');
     return true;
   }
 
-  log('Type generation failed', 'error');
+  await unlink(tmpTypesFile).catch(() => undefined);
+  log('Type generation failed (previous api.types.ts preserved)', 'error');
   console.error(result.stderr.toString());
   return false;
 }
@@ -272,10 +305,11 @@ async function generateTypes(specFilePath: string): Promise<boolean> {
 // CLI Entry Point
 // ============================================
 
-const args = Bun.argv.slice(2);
+async function runCli(): Promise<void> {
+  const args = Bun.argv.slice(2);
 
-if (args.includes('--help') || args.includes('-h')) {
-  console.log(`
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(`
 OpenAPI Sync - Download spec and generate TypeScript types
 
 Sources (pick one):
@@ -295,61 +329,66 @@ Examples:
   bun run api:sync -c                                        # Re-sync with saved config
   bun run api:sync --url http://localhost:3000/api/openapi --no-types  # No types
 `);
-  process.exit(0);
-}
-
-const noTypes = args.includes('--no-types');
-const useConfig = args.includes('--config') || args.includes('-c');
-const urlIndex = args.indexOf('--url');
-const urlArg = urlIndex !== -1 ? args[urlIndex + 1] : null;
-const fileIndex = args.indexOf('--file');
-const fileArg = fileIndex !== -1 ? args[fileIndex + 1] : null;
-
-console.log('\n\x1B[1m🔄 OpenAPI Sync\x1B[0m\n');
-
-// Resolve config
-let config: OpenAPIConfig | null = null;
-
-if (urlArg) {
-  config = { source: 'url', url: urlArg, specFile: detectSpecFilename(urlArg) };
-}
-else if (fileArg) {
-  const file = Bun.file(fileArg);
-  if (!(await file.exists())) {
-    log(`File not found: ${fileArg}`, 'error');
-    process.exit(1);
+    process.exit(0);
   }
-  config = { source: 'local', localPath: fileArg, specFile: detectSpecFilename(fileArg) };
-}
-else if (useConfig) {
-  config = await loadConfig();
+
+  const noTypes = args.includes('--no-types');
+  const useConfig = args.includes('--config') || args.includes('-c');
+  const urlIndex = args.indexOf('--url');
+  const urlArg = urlIndex !== -1 ? args[urlIndex + 1] : null;
+  const fileIndex = args.indexOf('--file');
+  const fileArg = fileIndex !== -1 ? args[fileIndex + 1] : null;
+
+  console.log('\n\x1B[1m🔄 OpenAPI Sync\x1B[0m\n');
+
+  // Resolve config
+  let config: OpenAPIConfig | null = null;
+
+  if (urlArg) {
+    config = { source: 'url', url: urlArg, specFile: detectSpecFilename(urlArg) };
+  }
+  else if (fileArg) {
+    const file = Bun.file(fileArg);
+    if (!(await file.exists())) {
+      log(`File not found: ${fileArg}`, 'error');
+      process.exit(1);
+    }
+    config = { source: 'local', localPath: fileArg, specFile: detectSpecFilename(fileArg) };
+  }
+  else if (useConfig) {
+    config = await loadConfig();
+    if (!config) {
+      log('No saved configuration found. Running interactive setup...', 'warn');
+    }
+  }
+
   if (!config) {
-    log('No saved configuration found. Running interactive setup...', 'warn');
+    config = await getConfigInteractive();
+    const save = await prompt('\nSave this configuration for future use? (y/n)', 'y');
+    if (save.toLowerCase() === 'y') {
+      await saveConfig(config);
+    }
   }
-}
 
-if (!config) {
-  config = await getConfigInteractive();
-  const save = await prompt('\nSave this configuration for future use? (y/n)', 'y');
-  if (save.toLowerCase() === 'y') {
-    await saveConfig(config);
+  // Sync
+  const { success, endpointCount } = await syncOpenAPI(config);
+  if (!success) { process.exit(1); }
+
+  // Generate types (default: yes, unless --no-types)
+  const specFilePath = getOpenAPIFilePath(config);
+  if (!noTypes) {
+    const typesOk = await generateTypes(specFilePath);
+    if (!typesOk) { process.exit(1); }
   }
+
+  // Save config with metadata
+  config.lastSync = new Date().toISOString();
+  if (endpointCount > 0) { config.endpointCount = endpointCount; }
+  await saveConfig(config);
+
+  console.log('\n\x1B[32m✓ Sync completed!\x1B[0m\n');
 }
 
-// Sync
-const { success, endpointCount } = await syncOpenAPI(config);
-if (!success) { process.exit(1); }
-
-// Generate types (default: yes, unless --no-types)
-const specFilePath = getOpenAPIFilePath(config);
-if (!noTypes) {
-  const typesOk = await generateTypes(specFilePath);
-  if (!typesOk) { process.exit(1); }
+if (import.meta.main) {
+  await runCli();
 }
-
-// Save config with metadata
-config.lastSync = new Date().toISOString();
-if (endpointCount > 0) { config.endpointCount = endpointCount; }
-await saveConfig(config);
-
-console.log('\n\x1B[32m✓ Sync completed!\x1B[0m\n');

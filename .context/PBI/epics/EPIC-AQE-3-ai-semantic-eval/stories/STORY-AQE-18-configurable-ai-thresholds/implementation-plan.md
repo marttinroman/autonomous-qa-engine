@@ -64,7 +64,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Implementar lectura `os.getenv` y validación `(0.0, 1.0]` en ambos evaluadores (`ATP-18-01`..`03`).
-- [ ] Hardening Fase 7: Añadir tests unitarios dedicados para `ATP-18-01`, `ATP-18-02` y `ATP-18-03` con `monkeypatch.setenv`.
+- [x] Hardening Fase 7: Añadir tests unitarios dedicados para `ATP-18-01`, `ATP-18-02` y `ATP-18-03` con `monkeypatch.setenv`.
 
 ## Files Created/Modified
 - `tests/ai_eval/conftest.py`

@@ -70,7 +70,7 @@ flowchart TD
 
 ## Implementation Checklist
 - [x] Implementar DAG completo de 4 etapas en `.github/workflows/ci.yml` (`ATP-19-01`..`03`).
-- [ ] Hardening Fase 7: Añadir `timeout-minutes: 10` explícito en todos los jobs (`FR-013`).
+- [x] Hardening Fase 7: Añadir `timeout-minutes: 10` explícito en todos los jobs (`FR-013`).
 
 ## Files Created/Modified
 - `.github/workflows/ci.yml`
