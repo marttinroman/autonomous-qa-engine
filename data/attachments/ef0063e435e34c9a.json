@@ -1,0 +1,15 @@
+{
+  "case_id": "BENCH-001",
+  "score": 1.0,
+  "threshold": 0.9,
+  "passed": true,
+  "hallucination_detected": false,
+  "total_claims": 3,
+  "supported_claims": [
+    "The Autonomous QA Engine validates three core layers: Layer 1 runs Playwright web tests across multiple browsers.",
+    "Layer 2 inspects REST API contracts and enforces SLA latency budgets.",
+    "Layer 3 measures cosine similarity and context faithfulness on AI models."
+  ],
+  "hallucinated_claims": [],
+  "duration_ms": 6.93
+}
